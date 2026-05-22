@@ -1,0 +1,44 @@
+# Dependencies
+node_modules
+server/node_modules
+
+# Build output
+dist
+server/dist
+dev-dist
+
+# Vite
+.vite
+*.tsbuildinfo
+
+# Env & secrets (keep *.example tracked)
+.env
+.env.*
+!.env.example
+!server/.env.example
+
+# SQLite (server)
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+
+# Logs & debug
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test / coverage
+coverage
+.nyc_output
+
+# OS
+.DS_Store
+Thumbs.db
+*.local
+
+# IDE (раскомментируй если не хочешь коммитить настройки редактора)
+# .idea
+# .vscode

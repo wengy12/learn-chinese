@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens — pairs for system light/dark (docs/IMPLEMENTATION_PLAN.md §2.2) */
+:root {
+  --color-canvas: 244 246 248;
+  --color-surface: 255 255 255;
+  --color-elevated: 255 255 255;
+  --color-border-subtle: 226 232 240;
+  --color-text-primary: 15 23 42;
+  --color-text-secondary: 71 85 105;
+  --color-text-han: 15 23 42;
+  --color-accent: 37 99 235;
+  --color-accent-muted: 219 234 254;
+  --color-success: 2 132 199;
+  --color-danger: 220 38 38;
+  --color-warning: 180 83 9;
+  --shadow-card: 0 10px 30px -12px rgb(15 23 42 / 0.18), 0 0 0 1px rgb(15 23 42 / 0.04);
+}
+
+html.dark {
+  --color-canvas: 15 20 25;
+  --color-surface: 24 32 42;
+  --color-elevated: 32 42 54;
+  --color-border-subtle: 51 65 85;
+  --color-text-primary: 241 245 249;
+  --color-text-secondary: 148 163 184;
+  --color-text-han: 248 250 252;
+  --color-accent: 96 165 250;
+  --color-accent-muted: 30 58 138;
+  --color-success: 56 189 248;
+  --color-danger: 248 113 113;
+  --color-warning: 250 204 21;
+  --shadow-card: 0 14px 40px -16px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: rgb(var(--color-canvas));
+  color: rgb(var(--color-text-primary));
+}
+
+/**
+ * Colored deck rows (FoldersHomePage): only in light mode.
+ * Idea: 4px left stripe + soft tint via color-mix(tag, surface) so titles stay rgb(--color-text-*).
+ * Theme: persisted preference + optional system scheme toggle `dark` on <html> (see ThemeModeProvider); dark rows stay neutral.
+ */
+.deck-folder-row {
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-left-color: transparent;
+}
+
+html:not(.dark) .deck-folder-row {
+  border-left-color: var(--deck-color, #64748b);
+  background-color: color-mix(in srgb, var(--deck-color, #64748b) 12%, rgb(var(--color-surface)));
+}
+
+html.dark .deck-folder-row {
+  border-left-color: transparent;
+  background-color: transparent;
+}
